@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - TiffinWala</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFD166;
+            --dark: #2C3E50;
+            --light: #F8F9FA;
+            --success: #06D6A0;
+            --gradient-primary: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+            --gradient-secondary: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);
+            --shadow-sm: 0 5px 15px rgba(0,0,0,0.08);
+            --shadow-md: 0 10px 30px rgba(0,0,0,0.15);
+            --shadow-lg: 0 20px 50px rgba(0,0,0,0.2);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+            overflow-x: hidden;
+            padding-top: 80px; /* For fixed navbar */
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* ===== ENHANCED NAVIGATION BAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 0;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 12px;
+            padding: 5px 0;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-text .brand {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text .tagline {
+            font-size: 10px;
+            color: #666;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Enhanced Search Container */
+        .search-container {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 40px;
+            position: relative;
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 16px;
+            z-index: 2;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 14px 50px 14px 50px;
+            border: 1px solid #E0E0E0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: var(--transition);
+            background: #F8F9FA;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .search-btn:hover {
+            background: #FF5252;
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        /* Navigation Menu */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 5px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+            border-radius: 8px;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            background: rgba(255, 107, 107, 0.1);
+            font-weight: 600;
+        }
+
+        .nav-link i {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* User Menu Styles */
+        .user-nav-link {
+            padding: 8px 16px;
+            border: 1px solid #E0E0E0;
+            background: #F8F9FA;
+        }
+
+        .user-nav-link:hover {
+            background: white;
+            border-color: var(--primary);
+        }
+
+        .user-text {
+            font-weight: 600;
+        }
+
+        /* Cart Styles */
+        .cart-nav-link {
+            position: relative;
+            padding: 8px 16px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+        }
+
+        .cart-nav-link:hover {
+            background: var(--gradient-primary);
+            opacity: 0.9;
+            color: white;
+        }
+
+        .cart-text {
+            font-weight: 600;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: white;
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 700;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--primary);
+        }
+
+        /* Mobile Search Toggle */
+        .mobile-search-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            color: #333;
+            font-size: 20px;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background: #333;
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Dropdown Styles */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+            min-width: 200px;
+            z-index: 1000;
+            display: none;
+            margin-top: 10px;
+            overflow: hidden;
+            border: 1px solid #E9ECEF;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            color: #333;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 14px;
+            border-bottom: 1px solid #F0F0F0;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background: #F8F9FA;
+            color: var(--primary);
+        }
+
+        .dropdown-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: #E9ECEF;
+            margin: 5px 0;
+        }
+
+        /* ===== CART PAGE STYLES ===== */
+        .cart-page {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: calc(100vh - 80px);
+        }
+        
+        .cart-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .cart-header h1 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .cart-header p {
+            color: #666;
+            font-size: 1.125rem;
+        }
+        
+        .cart-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+        }
+        
+        @media (max-width: 992px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Cart Items */
+        .cart-items {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        
+        .cart-items:hover {
+            box-shadow: var(--shadow-md);
+        }
+        
+        .cart-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 25px;
+            padding: 25px 0;
+            border-bottom: 1px solid #eee;
+            transition: var(--transition);
+        }
+        
+        .cart-item:hover {
+            background: #F8F9FA;
+            border-radius: 10px;
+            padding: 25px 15px;
+            margin: 0 -15px;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-image {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-primary);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .item-details h3 {
+            margin: 0 0 10px 0;
+            color: var(--dark);
+            font-size: 1.25rem;
+        }
+        
+        .item-type {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .veg { background: #D4EDDA; color: #155724; }
+        .non-veg { background: #F8D7DA; color: #721C24; }
+        .jain { background: #FFF3CD; color: #856404; }
+        .diet { background: #CCE5FF; color: #004085; }
+        
+        .item-price {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #E9ECEF;
+            border-radius: 10px;
+            background: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .qty-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+        
+        .quantity {
+            font-size: 1.125rem;
+            font-weight: 600;
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        .item-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: space-between;
+        }
+        
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #dc3545;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        .remove-btn:hover {
+            background: rgba(220, 53, 69, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .item-total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .empty-cart i {
+            font-size: 5rem;
+            color: #E9ECEF;
+            margin-bottom: 20px;
+        }
+        
+        .empty-cart h3 {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        /* Order Summary */
+        .order-summary {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            transition: var(--transition);
+        }
+        
+        .order-summary:hover {
+            box-shadow: var(--shadow-md);
+        }
+        
+        .order-summary h3 {
+            margin: 0 0 25px 0;
+            color: var(--dark);
+            padding-bottom: 15px;
+            border-bottom: 2px solid #F0F0F0;
+            font-size: 1.5rem;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 0.875rem;
+        }
+        
+        .summary-row.total {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #F0F0F0;
+        }
+        
+        .discount-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #F8F9FA;
+            border-radius: 15px;
+        }
+        
+        .discount-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .discount-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #E9ECEF;
+            border-radius: 10px;
+            font-size: 0.875rem;
+            transition: var(--transition);
+        }
+        
+        .discount-input input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.1);
+        }
+        
+        .apply-btn {
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(78, 205, 196, 0.3);
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .checkout-btn:disabled {
+            background: #6C757D;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .continue-shopping {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 12px;
+            border-radius: 10px;
+        }
+        
+        .continue-shopping:hover {
+            background: rgba(78, 205, 196, 0.1);
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+        
+        /* Delivery Info */
+        .delivery-info {
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.1) 0%, rgba(255, 214, 102, 0.1) 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .delivery-info h4 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+        
+        .delivery-info p {
+            margin: 0;
+            font-size: 0.875rem;
+            color: #666;
+        }
+        
+        /* Subscription Options */
+        .subscription-options {
+            margin: 20px 0;
+        }
+        
+        .subscription-tabs {
+            display: flex;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 20px;
+        }
+        
+        .subscription-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 500;
+            color: #666;
+            transition: var(--transition);
+            font-size: 0.875rem;
+        }
+        
+        .subscription-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .subscription-tab:hover:not(.active) {
+            color: var(--secondary);
+            background: rgba(78, 205, 196, 0.1);
+        }
+        
+        .subscription-details {
+            padding: 20px;
+            background: #F8F9FA;
+            border-radius: 15px;
+        }
+        
+        .subscription-details h5 {
+            margin: 0 0 15px 0;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+        
+        .subscription-features {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .subscription-features li {
+            padding: 8px 0;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.875rem;
+        }
+        
+        .subscription-features li i {
+            color: var(--success);
+        }
+        
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1200px) {
+            .nav-container {
+                padding: 0 15px;
+            }
+            
+            .search-container {
+                max-width: 400px;
+                margin: 0 20px;
+            }
+            
+            .nav-link {
+                padding: 8px 15px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-summary {
+                position: static;
+                margin-top: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+            
+            .navbar {
+                height: 70px;
+            }
+            
+            .nav-container {
+                height: 70px;
+                padding: 0 15px;
+            }
+            
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+            
+            .logo-text .brand {
+                font-size: 24px;
+            }
+            
+            .logo-text .tagline {
+                font-size: 10px;
+            }
+            
+            /* Mobile Menu Toggle */
+            .menu-toggle {
+                display: flex;
+                z-index: 1001;
+            }
+            
+            /* Mobile Search Toggle Button */
+            .mobile-search-toggle {
+                display: block;
+            }
+            
+            .search-toggle-btn:hover {
+                background: rgba(255, 107, 107, 0.1);
+                color: var(--primary);
+            }
+            
+            /* Navigation Menu */
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: stretch;
+                padding: 20px;
+                transition: var(--transition);
+                overflow-y: auto;
+                gap: 10px;
+                box-shadow: var(--shadow-lg);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-link {
+                padding: 15px;
+                justify-content: flex-start;
+                font-size: 16px;
+                border-radius: 10px;
+                margin-bottom: 5px;
+            }
+            
+            /* Search Container on Mobile */
+            .search-container {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 15px;
+                margin: 0;
+                max-width: 100%;
+                display: none;
+                box-shadow: var(--shadow-md);
+                border-bottom: 1px solid #E9ECEF;
+                z-index: 999;
+            }
+            
+            .search-container.active {
+                display: block;
+            }
+            
+            .cart-page {
+                padding: 30px 15px;
+            }
+            
+            .cart-header h1 {
+                font-size: 2rem;
+            }
+            
+            .cart-item {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .item-image {
+                margin: 0 auto;
+            }
+            
+            .item-actions {
+                align-items: center;
+                flex-direction: row;
+                justify-content: center;
+                gap: 30px;
+            }
+            
+            .item-details h3 {
+                font-size: 1.125rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cart-header h1 {
+                font-size: 1.75rem;
+            }
+            
+            .cart-items,
+            .order-summary {
+                padding: 20px;
+            }
+            
+            .subscription-tabs {
+                flex-direction: column;
+                border-bottom: none;
+            }
+            
+            .subscription-tab {
+                padding: 15px;
+                border: 1px solid #E9ECEF;
+                margin-bottom: 5px;
+                border-radius: 10px;
+            }
+            
+            .subscription-tab.active {
+                border-color: var(--primary);
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF5252;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar (Updated from index.html) -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="brand">TiffinWala</span>
+                    <span class="tagline">Fresh Home Food</span>
+                </div>
+            </a>
+
+            <!-- Search Container -->
+            <div class="search-container" id="searchContainer">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-box" id="searchBox" placeholder="Search for tiffin services, cuisine, or location...">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="tiffins.html" class="nav-link">
+                        <i class="fas fa-utensils"></i> Order Food
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#how-it-works" class="nav-link">
+                        <i class="fas fa-play-circle"></i> How it Works
+                    </a>
+                </li>
+                
+                <!-- User Menu (Updated by JavaScript) -->
+                <li class="nav-item dropdown" id="userMenu">
+                    <a href="login.html" class="nav-link user-nav-link">
+                        <i class="fas fa-user"></i>
+                        <span class="user-text">Login</span>
+                    </a>
+                </li>
+
+                <!-- Cart -->
+                <li class="nav-item cart-container">
+                    <a href="cart.html" class="nav-link cart-nav-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-text">Cart</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Mobile Search Toggle Button -->
+            <button class="mobile-search-toggle" id="mobileSearchBtn">
+                <i class="fas fa-search"></i>
+            </button>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Cart Page Content -->
+    <section class="cart-page">
+        <div class="cart-header">
+            <h1>Your Cart</h1>
+            <p>Review your items and proceed to checkout</p>
+        </div>
+        
+        <div class="cart-container">
+            <!-- Cart Items Section -->
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart" id="emptyCart" style="display: none;">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Your cart is empty</h3>
+                    <p>Add some delicious tiffin services to get started!</p>
+                    <a href="tiffins.html" class="checkout-btn" style="background: var(--gradient-secondary); width: auto; padding: 12px 30px; margin-top: 20px;">
+                        <i class="fas fa-utensils"></i> Browse Tiffin Services
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Order Summary Section -->
+            <div class="order-summary animate-fade-in">
+                <h3>Order Summary</h3>
+                
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₹0</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Delivery Charges</span>
+                    <span style="color: var(--success);" id="deliveryCharges">FREE</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Tax (5%)</span>
+                    <span id="tax">₹0</span>
+                </div>
+                
+                <div class="discount-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: 500;">Discount</span>
+                        <button id="applyCouponBtn" onclick="toggleCouponInput()" style="background: none; border: none; color: var(--secondary); cursor: pointer; font-weight: 500;">
+                            Apply Coupon
+                        </button>
+                    </div>
+                    <div id="couponInput" style="display: none; margin-top: 15px;">
+                        <div class="discount-input">
+                            <input type="text" id="couponCode" placeholder="Enter coupon code">
+                            <button class="apply-btn" onclick="applyCoupon()">Apply</button>
+                        </div>
+                        <div id="couponMessage" style="font-size: 0.75rem; margin-top: 10px;"></div>
+                    </div>
+                    <div id="appliedCoupon" style="display: none; margin-top: 15px; padding: 12px; background: white; border-radius: 10px; border: 2px solid var(--success);">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span id="couponText" style="font-weight: 500; color: var(--success);"></span>
+                            <button onclick="removeCoupon()" style="background: none; border: none; color: #dc3545; cursor: pointer; padding: 5px;">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="summary-row total">
+                    <span>Total Amount</span>
+                    <span id="totalAmount">₹0</span>
+                </div>
+                
+                <!-- Subscription Options -->
+                <div class="subscription-options">
+                    <h4 style="margin-bottom: 15px; color: var(--dark);">Select Subscription Plan</h4>
+                    <div class="subscription-tabs">
+                        <button class="subscription-tab active" onclick="selectSubscription('daily')">Daily</button>
+                        <button class="subscription-tab" onclick="selectSubscription('weekly')">Weekly</button>
+                        <button class="subscription-tab" onclick="selectSubscription('monthly')">Monthly</button>
+                    </div>
+                    
+                    <div class="subscription-details" id="dailyDetails">
+                        <h5>Daily Plan</h5>
+                        <ul class="subscription-features">
+                            <li><i class="fas fa-check"></i> Order daily as per need</li>
+                            <li><i class="fas fa-check"></i> Cancel anytime</li>
+                            <li><i class="fas fa-check"></i> Pay per meal</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subscription-details" id="weeklyDetails" style="display: none;">
+                        <h5>Weekly Plan - Save 10%</h5>
+                        <ul class="subscription-features">
+                            <li><i class="fas fa-check"></i> 7 days of meals</li>
+                            <li><i class="fas fa-check"></i> Free Sunday special</li>
+                            <li><i class="fas fa-check"></i> One-time payment</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subscription-details" id="monthlyDetails" style="display: none;">
+                        <h5>Monthly Plan - Save 20%</h5>
+                        <ul class="subscription-features">
+                            <li><i class="fas fa-check"></i> 30 days of meals</li>
+                            <li><i class="fas fa-check"></i> 2 free special meals</li>
+                            <li><i class="fas fa-check"></i> Priority delivery</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <button class="checkout-btn" onclick="proceedToCheckout()" id="checkoutBtn" disabled>
+                    <i class="fas fa-lock"></i> Proceed to Checkout
+                </button>
+                
+                <div class="delivery-info">
+                    <h4><i class="fas fa-shipping-fast"></i> Delivery Information</h4>
+                    <p style="margin: 0; font-size: 0.875rem; color: var(--secondary);">
+                        All orders placed before 10 PM will be delivered next day between 7-9 AM
+                    </p>
+                </div>
+                
+                <a href="tiffins.html" class="continue-shopping">
+                    <i class="fas fa-arrow-left"></i> Continue Shopping
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ===== NAVIGATION FUNCTIONALITY =====
+        document.addEventListener('DOMContentLoaded', function() {
+            initNavigation();
+            loadCart();
+            checkLoginStatus();
+        });
+
+        function initNavigation() {
+            const navbar = document.getElementById('navbar');
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            const mobileSearchBtn = document.getElementById('mobileSearchBtn');
+            const searchContainer = document.getElementById('searchContainer');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const searchBox = document.getElementById('searchBox');
+            const searchBtn = document.getElementById('searchBtn');
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Mobile menu toggle
+            menuToggle.addEventListener('click', function() {
+                menuToggle.classList.toggle('active');
+                navMenu.classList.toggle('active');
+                
+                // Close search if open
+                if (searchContainer.classList.contains('active')) {
+                    searchContainer.classList.remove('active');
+                }
+            });
+
+            // Mobile search toggle
+            mobileSearchBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                searchContainer.classList.toggle('active');
+                navMenu.classList.remove('active');
+                menuToggle.classList.remove('active');
+                
+                // Focus on search input when opened
+                if (searchContainer.classList.contains('active')) {
+                    setTimeout(() => {
+                        searchBox.focus();
+                    }, 100);
+                }
+            });
+
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(event) {
+                // Close mobile menu
+                if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+                    navMenu.classList.remove('active');
+                    menuToggle.classList.remove('active');
+                }
+                
+                // Close search if clicking outside
+                if (!searchContainer.contains(event.target) && 
+                    !mobileSearchBtn.contains(event.target) &&
+                    window.innerWidth <= 768) {
+                    searchContainer.classList.remove('active');
+                }
+            });
+
+            // Close mobile menu on link click
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        navMenu.classList.remove('active');
+                        menuToggle.classList.remove('active');
+                        searchContainer.classList.remove('active');
+                    }
+                });
+            });
+
+            // Search functionality
+            function performSearch() {
+                const query = searchBox.value.trim();
+                if (query) {
+                    // Close search on mobile after search
+                    if (window.innerWidth <= 768) {
+                        searchContainer.classList.remove('active');
+                    }
+                    window.location.href = `tiffins.html?search=${encodeURIComponent(query)}`;
+                }
+            }
+
+            searchBtn.addEventListener('click', performSearch);
+            searchBox.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        }
+
+        // ===== CART FUNCTIONALITY =====
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let currentSubscription = 'daily';
+        let appliedCoupon = null;
+        
+        const couponCodes = {
+            'WELCOME20': { discount: 20, type: 'percentage', minAmount: 500 },
+            'FIRSTORDER': { discount: 15, type: 'percentage', minAmount: 300 },
+            'SAVE50': { discount: 50, type: 'fixed', minAmount: 0 }
+        };
+        
+        function loadCart() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const emptyCartDiv = document.getElementById('emptyCart');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '';
+                emptyCartDiv.style.display = 'block';
+                updateCheckoutButton(false);
+                updateCartCount();
+                return;
+            }
+            
+            emptyCartDiv.style.display = 'none';
+            
+            const cartItemsHTML = cart.map((item, index) => `
+                <div class="cart-item animate-fade-in" data-id="${item.id}" style="animation-delay: ${index * 0.1}s;">
+                    <div class="item-image">
+                        ${getTiffinIcon(item.type)}
+                    </div>
+                    <div class="item-details">
+                        <h3>${item.name}</h3>
+                        <span class="item-type ${item.type.toLowerCase().replace('-', '')}">${item.type}</span>
+                        <p style="color: #666; margin: 10px 0; font-size: 0.875rem;">${item.description || 'Delicious homemade meals'}</p>
+                        <div class="item-price">₹${item.price}/day</div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="updateQuantity(${index}, ${item.quantity - 1})">−</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="qty-btn" onclick="updateQuantity(${index}, ${item.quantity + 1})">+</button>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="remove-btn" onclick="removeItem(${index})">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                        <div class="item-total">₹${item.price * item.quantity}</div>
+                    </div>
+                </div>
+            `).join('');
+            
+            cartItemsContainer.innerHTML = cartItemsHTML;
+            updateOrderSummary();
+            updateCheckoutButton(true);
+            updateCartCount();
+        }
+        
+        function getTiffinIcon(type) {
+            const icons = {
+                'Veg': '🍲',
+                'Non-Veg': '🍗',
+                'Jain': '🌿',
+                'Diet': '🥗'
+            };
+            return icons[type] || '🍽️';
+        }
+        
+        function updateQuantity(index, newQuantity) {
+            if (newQuantity < 1) {
+                removeItem(index);
+                return;
+            }
+            
+            cart[index].quantity = newQuantity;
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCart();
+            showNotification('Quantity updated', 'success');
+        }
+        
+        function removeItem(index) {
+            if (confirm('Are you sure you want to remove this item from cart?')) {
+                cart.splice(index, 1);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                loadCart();
+                showNotification('Item removed from cart', 'info');
+            }
+        }
+        
+        function updateOrderSummary() {
+            let subtotal = 0;
+            
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+            });
+            
+            // Apply subscription discount
+            let discount = 0;
+            switch(currentSubscription) {
+                case 'weekly':
+                    discount = subtotal * 0.1; // 10% off
+                    break;
+                case 'monthly':
+                    discount = subtotal * 0.2; // 20% off
+                    break;
+            }
+            
+            // Apply coupon discount if any
+            if (appliedCoupon) {
+                if (appliedCoupon.type === 'percentage') {
+                    discount += subtotal * (appliedCoupon.discount / 100);
+                } else {
+                    discount += appliedCoupon.discount;
+                }
+            }
+            
+            const tax = (subtotal - discount) * 0.05;
+            const total = subtotal - discount + tax;
+            
+            // Update UI
+            document.getElementById('subtotal').textContent = `₹${subtotal.toFixed(2)}`;
+            document.getElementById('tax').textContent = `₹${tax.toFixed(2)}`;
+            document.getElementById('totalAmount').textContent = `₹${total.toFixed(2)}`;
+            
+            // Update discount display
+            if (discount > 0) {
+                document.getElementById('appliedCoupon').style.display = appliedCoupon ? 'block' : 'none';
+                
+                if (appliedCoupon) {
+                    document.getElementById('couponText').textContent = 
+                        `${appliedCoupon.code} - ₹${discount.toFixed(2)} off`;
+                }
+            } else {
+                document.getElementById('appliedCoupon').style.display = 'none';
+            }
+        }
+        
+        function selectSubscription(type) {
+            currentSubscription = type;
+            
+            // Update active tab
+            document.querySelectorAll('.subscription-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show details
+            document.getElementById('dailyDetails').style.display = type === 'daily' ? 'block' : 'none';
+            document.getElementById('weeklyDetails').style.display = type === 'weekly' ? 'block' : 'none';
+            document.getElementById('monthlyDetails').style.display = type === 'monthly' ? 'block' : 'none';
+            
+            updateOrderSummary();
+            showNotification(`${type.charAt(0).toUpperCase() + type.slice(1)} plan selected`, 'success');
+        }
+        
+        function toggleCouponInput() {
+            const couponInput = document.getElementById('couponInput');
+            couponInput.style.display = couponInput.style.display === 'none' ? 'block' : 'none';
+            
+            if (couponInput.style.display === 'block') {
+                document.getElementById('couponCode').focus();
+            }
+        }
+        
+        function applyCoupon() {
+            const couponCode = document.getElementById('couponCode').value.toUpperCase();
+            const couponMessage = document.getElementById('couponMessage');
+            
+            if (!couponCode) {
+                couponMessage.textContent = 'Please enter a coupon code';
+                couponMessage.style.color = '#dc3545';
+                return;
+            }
+            
+            const coupon = couponCodes[couponCode];
+            
+            if (!coupon) {
+                couponMessage.textContent = 'Invalid coupon code';
+                couponMessage.style.color = '#dc3545';
+                return;
+            }
+            
+            // Calculate subtotal for minimum amount check
+            let subtotal = 0;
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+            });
+            
+            if (subtotal < coupon.minAmount) {
+                couponMessage.textContent = `Minimum order amount ₹${coupon.minAmount} required`;
+                couponMessage.style.color = '#dc3545';
+                return;
+            }
+            
+            appliedCoupon = {
+                code: couponCode,
+                discount: coupon.discount,
+                type: coupon.type
+            };
+            
+            couponMessage.textContent = 'Coupon applied successfully!';
+            couponMessage.style.color = 'var(--success)';
+            
+            document.getElementById('couponInput').style.display = 'none';
+            document.getElementById('applyCouponBtn').style.display = 'none';
+            document.getElementById('couponCode').value = '';
+            
+            updateOrderSummary();
+            showNotification(`Coupon ${couponCode} applied!`, 'success');
+        }
+        
+        function removeCoupon() {
+            appliedCoupon = null;
+            document.getElementById('appliedCoupon').style.display = 'none';
+            document.getElementById('applyCouponBtn').style.display = 'block';
+            updateOrderSummary();
+            showNotification('Coupon removed', 'info');
+        }
+        
+        function updateCheckoutButton(enabled) {
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            checkoutBtn.disabled = !enabled;
+            
+            if (!enabled) {
+                checkoutBtn.innerHTML = '<i class="fas fa-shopping-cart"></i> Cart is Empty';
+                checkoutBtn.style.background = '#6C757D';
+            } else {
+                checkoutBtn.innerHTML = '<i class="fas fa-lock"></i> Proceed to Checkout';
+                checkoutBtn.style.background = 'var(--gradient-primary)';
+            }
+        }
+        
+        function updateCartCount() {
+            const cartCount = document.getElementById('cartCount');
+            const totalItems = cart.reduce((total, item) => total + (item.quantity || 1), 0);
+            cartCount.textContent = totalItems;
+        }
+        
+        function proceedToCheckout() {
+            const user = localStorage.getItem('user');
+            
+            if (!user) {
+                if (confirm('You need to login to checkout. Redirect to login page?')) {
+                    window.location.href = 'login.html?redirect=checkout';
+                }
+                return;
+            }
+            
+            // Prepare order data
+            const orderData = {
+                items: cart,
+                subscription: currentSubscription,
+                coupon: appliedCoupon,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Show processing notification
+            showNotification('Processing your order...', 'info');
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Clear cart after successful checkout
+                cart = [];
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                // Show success message
+                showNotification('Order placed successfully!', 'success');
+                
+                // Redirect to orders page
+                setTimeout(() => {
+                    window.location.href = 'orders.html';
+                }, 2000);
+            }, 2000);
+        }
+        
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                padding: 15px 25px;
+                border-radius: 10px;
+                color: white;
+                font-weight: 500;
+                z-index: 10000;
+                animation: slideIn 0.3s ease-out;
+                box-shadow: var(--shadow-lg);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            `;
+            
+            // Set color based on type
+            switch(type) {
+                case 'success':
+                    notification.style.background = 'var(--success)';
+                    notification.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+                    break;
+                case 'error':
+                    notification.style.background = '#dc3545';
+                    notification.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+                    break;
+                case 'info':
+                    notification.style.background = 'var(--secondary)';
+                    notification.innerHTML = `<i class="fas fa-info-circle"></i> ${message}`;
+                    break;
+            }
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // ===== USER AUTHENTICATION =====
+        function checkLoginStatus() {
+            const user = localStorage.getItem('user');
+            const userMenu = document.getElementById('userMenu');
+            
+            if (user && userMenu) {
+                const userData = JSON.parse(user);
+                userMenu.innerHTML = `
+                    <a href="#" class="nav-link" onclick="toggleUserMenu(event)">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div style="width: 32px; height: 32px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
+                                ${userData.name.charAt(0).toUpperCase()}
+                            </div>
+                            <span>${userData.name.split(' ')[0]}</span>
+                        </div>
+                    </a>
+                `;
+            }
+        }
+        
+        function toggleUserMenu(event) {
+            event.preventDefault();
+            // In a real app, this would show a dropdown menu
+            // For now, redirect to profile
+            window.location.href = 'profile.html';
+        }
+
+        // Add CSS for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize cart on page load
+        loadCart();
+    </script>
+</body>
+</html>

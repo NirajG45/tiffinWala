@@ -1,0 +1,3423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiffin Services - TiffinWala</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===== GLOBAL VARIABLES ===== */
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFD166;
+            --dark: #2C3E50;
+            --light: #F8F9FA;
+            --success: #06D6A0;
+            --gradient-primary: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+            --gradient-secondary: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);
+            --shadow-sm: 0 5px 15px rgba(0,0,0,0.08);
+            --shadow-md: 0 10px 30px rgba(0,0,0,0.15);
+            --shadow-lg: 0 20px 50px rgba(0,0,0,0.2);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+            overflow-x: hidden;
+            padding-top: 80px; /* For fixed navbar */
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* ===== ENHANCED NAVIGATION BAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 0;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 12px;
+            padding: 5px 0;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-text .brand {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text .tagline {
+            font-size: 10px;
+            color: #666;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Enhanced Search Container */
+        .search-container {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 40px;
+            position: relative;
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 16px;
+            z-index: 2;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 14px 50px 14px 50px;
+            border: 1px solid #E0E0E0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: var(--transition);
+            background: #F8F9FA;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .search-btn:hover {
+            background: #FF5252;
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        /* Navigation Menu */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 5px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+            border-radius: 8px;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            background: rgba(255, 107, 107, 0.1);
+            font-weight: 600;
+        }
+
+        .nav-link i {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* User Menu Styles */
+        .user-nav-link {
+            padding: 8px 16px;
+            border: 1px solid #E0E0E0;
+            background: #F8F9FA;
+        }
+
+        .user-nav-link:hover {
+            background: white;
+            border-color: var(--primary);
+        }
+
+        .user-text {
+            font-weight: 600;
+        }
+
+        /* Cart Styles */
+        .cart-nav-link {
+            position: relative;
+            padding: 8px 16px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+        }
+
+        .cart-nav-link:hover {
+            background: var(--gradient-primary);
+            opacity: 0.9;
+            color: white;
+        }
+
+        .cart-text {
+            font-weight: 600;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: white;
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 700;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--primary);
+        }
+
+        /* Mobile Search Toggle */
+        .mobile-search-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            color: #333;
+            font-size: 20px;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background: #333;
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Dropdown Styles */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+            min-width: 200px;
+            z-index: 1000;
+            display: none;
+            margin-top: 10px;
+            overflow: hidden;
+            border: 1px solid #E9ECEF;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            color: #333;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 14px;
+            border-bottom: 1px solid #F0F0F0;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background: #F8F9FA;
+            color: var(--primary);
+        }
+
+        .dropdown-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: #E9ECEF;
+            margin: 5px 0;
+        }
+
+        /* ===== TIFFIN LISTING STYLES ===== */
+        .tiffin-listing {
+            padding: 40px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: calc(100vh - 80px);
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .page-header p {
+            color: #666;
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .filters-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        
+        .filters-container:hover {
+            box-shadow: var(--shadow-md);
+        }
+        
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            align-items: end;
+        }
+        
+        .filter-group {
+            margin-bottom: 0;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+        
+        .filter-group select,
+        .filter-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #E9ECEF;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            background: #F8F9FA;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .filter-group select:focus,
+        .filter-group input:focus {
+            border-color: var(--secondary);
+            background: white;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(78, 205, 196, 0.1);
+        }
+        
+        .filter-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            grid-column: 1 / -1;
+        }
+        
+        .filter-btn {
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .reset-btn {
+            background: #6C757D;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .reset-btn:hover {
+            background: #5A6268;
+            transform: translateY(-2px);
+        }
+        
+        /* Quick Filter Tags */
+        .quick-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .quick-filter-tag {
+            padding: 8px 16px;
+            background: white;
+            border: 2px solid #E9ECEF;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .quick-filter-tag:hover {
+            border-color: var(--secondary);
+            background: rgba(78, 205, 196, 0.1);
+        }
+        
+        .quick-filter-tag.active {
+            background: var(--gradient-secondary);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .sort-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .sort-btn {
+            padding: 10px 20px;
+            border: 2px solid #E9ECEF;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .sort-btn:hover {
+            border-color: var(--secondary);
+            background: rgba(78, 205, 196, 0.1);
+        }
+        
+        .sort-btn.active {
+            background: var(--gradient-secondary);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .tiffin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .tiffin-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .tiffin-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .tiffin-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .tiffin-image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+        
+        .tiffin-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .tiffin-card:hover .tiffin-image img {
+            transform: scale(1.1);
+        }
+        
+        .tiffin-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.3));
+            z-index: 1;
+        }
+        
+        .tiffin-image .image-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-primary);
+            color: white;
+            font-size: 48px;
+        }
+        
+        .tiffin-info {
+            padding: 25px;
+        }
+        
+        .tiffin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .tiffin-header h3 {
+            font-size: 1.25rem;
+            color: var(--dark);
+            margin: 0;
+        }
+        
+        .food-type {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .veg { background: #D4EDDA; color: #155724; }
+        .non-veg { background: #F8D7DA; color: #721C24; }
+        .jain { background: #FFF3CD; color: #856404; }
+        .diet { background: #CCE5FF; color: #004085; }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 15px 0;
+            color: #666;
+        }
+        
+        .rating i {
+            color: #FFD700;
+            font-size: 0.875rem;
+        }
+        
+        .rating span {
+            font-size: 0.875rem;
+        }
+        
+        .description {
+            color: #666;
+            margin: 15px 0;
+            line-height: 1.6;
+            font-size: 0.875rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-clamp: 2;
+        }
+        
+        .location {
+            color: #888;
+            font-size: 0.875rem;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .location i {
+            color: var(--secondary);
+        }
+        
+        .tags-container {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        
+        .tag {
+            background: #F8F9FA;
+            color: #666;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .price-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #F0F0F0;
+        }
+        
+        .price-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .price small {
+            font-size: 0.875rem;
+            color: #888;
+        }
+        
+        .delivery-info {
+            font-size: 0.75rem;
+            color: var(--success);
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .order-btn {
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .order-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(78, 205, 196, 0.3);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 50px 0;
+        }
+        
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #E9ECEF;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .page-btn:hover:not(:disabled) {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .page-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            grid-column: 1 / -1;
+        }
+        
+        .no-results i {
+            font-size: 4rem;
+            color: #E9ECEF;
+            margin-bottom: 20px;
+        }
+        
+        .no-results h3 {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .no-results p {
+            color: #888;
+            margin-bottom: 20px;
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            grid-column: 1 / -1;
+        }
+        
+        .loader {
+            width: 48px;
+            height: 48px;
+            border: 5px solid var(--secondary);
+            border-bottom-color: transparent;
+            border-radius: 50%;
+            animation: rotation 1s linear infinite;
+        }
+        
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* View Toggle */
+        .view-toggle {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: flex-end;
+        }
+        
+        .view-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #E9ECEF;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .view-btn:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .view-btn.active {
+            background: var(--gradient-secondary);
+            color: white;
+            border-color: transparent;
+        }
+        
+        /* List View */
+        .tiffin-list-view {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+        
+        .tiffin-list-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            cursor: pointer;
+        }
+        
+        .tiffin-list-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .tiffin-list-image {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            background: #f5f5f5;
+            flex-shrink: 0;
+        }
+        
+        .tiffin-list-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .tiffin-list-item:hover .tiffin-list-image img {
+            transform: scale(1.1);
+        }
+        
+        .tiffin-list-image .image-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-primary);
+            color: white;
+            font-size: 48px;
+        }
+        
+        .tiffin-list-content {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .tiffin-list-main {
+            flex: 1;
+            margin-right: 30px;
+        }
+        
+        /* Image Loading Animation */
+        .image-loading {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1200px) {
+            .nav-container {
+                padding: 0 15px;
+            }
+            
+            .search-container {
+                max-width: 400px;
+                margin: 0 20px;
+            }
+            
+            .nav-link {
+                padding: 8px 15px;
+                font-size: 13px;
+            }
+            
+            .tiffin-list-item {
+                flex-direction: column;
+            }
+            
+            .tiffin-list-image {
+                width: 100%;
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .tiffin-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+            
+            .navbar {
+                height: 70px;
+            }
+            
+            .nav-container {
+                height: 70px;
+                padding: 0 15px;
+            }
+            
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+            
+            .logo-text .brand {
+                font-size: 24px;
+            }
+            
+            .logo-text .tagline {
+                font-size: 10px;
+            }
+            
+            /* Mobile Menu Toggle */
+            .menu-toggle {
+                display: flex;
+                z-index: 1001;
+            }
+            
+            /* Mobile Search Toggle Button */
+            .mobile-search-toggle {
+                display: block;
+            }
+            
+            .search-toggle-btn:hover {
+                background: rgba(255, 107, 107, 0.1);
+                color: var(--primary);
+            }
+            
+            /* Navigation Menu */
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: stretch;
+                padding: 20px;
+                transition: var(--transition);
+                overflow-y: auto;
+                gap: 10px;
+                box-shadow: var(--shadow-lg);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-link {
+                padding: 15px;
+                justify-content: flex-start;
+                font-size: 16px;
+                border-radius: 10px;
+                margin-bottom: 5px;
+            }
+            
+            /* Search Container on Mobile */
+            .search-container {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 15px;
+                margin: 0;
+                max-width: 100%;
+                display: none;
+                box-shadow: var(--shadow-md);
+                border-bottom: 1px solid #E9ECEF;
+                z-index: 999;
+            }
+            
+            .search-container.active {
+                display: block;
+            }
+            
+            .tiffin-listing {
+                padding: 30px 15px;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .filters {
+                grid-template-columns: 1fr;
+            }
+            
+            .tiffin-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sort-options,
+            .quick-filters {
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .sort-btn,
+            .quick-filter-tag {
+                white-space: nowrap;
+            }
+            
+            .view-toggle {
+                justify-content: flex-start;
+            }
+            
+            .tiffin-list-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .tiffin-list-main {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+            
+            .filters-container {
+                padding: 20px;
+            }
+            
+            .filter-actions {
+                flex-direction: column;
+            }
+            
+            .price-section {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .order-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF5252;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="brand">TiffinWala</span>
+                    <span class="tagline">Fresh Home Food</span>
+                </div>
+            </a>
+
+            <!-- Search Container -->
+            <div class="search-container" id="searchContainer">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-box" id="searchBox" placeholder="Search for tiffin services, cuisine, or location...">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="tiffins.html" class="nav-link active">
+                        <i class="fas fa-utensils"></i> Order Food
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#how-it-works" class="nav-link">
+                        <i class="fas fa-play-circle"></i> How it Works
+                    </a>
+                </li>
+                
+                <!-- User Menu (Updated by JavaScript) -->
+                <li class="nav-item dropdown" id="userMenu">
+                    <a href="login.html" class="nav-link user-nav-link">
+                        <i class="fas fa-user"></i>
+                        <span class="user-text">Login</span>
+                    </a>
+                </li>
+
+                <!-- Cart -->
+                <li class="nav-item cart-container">
+                    <a href="cart.html" class="nav-link cart-nav-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-text">Cart</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Mobile Search Toggle Button -->
+            <button class="mobile-search-toggle" id="mobileSearchBtn">
+                <i class="fas fa-search"></i>
+            </button>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Tiffin Listing Content -->
+    <section class="tiffin-listing">
+        <div class="page-header animate-fade-in">
+            <h1>Browse Tiffin Services</h1>
+            <p>Choose from hundreds of home chefs delivering fresh meals daily</p>
+        </div>
+        
+        <div class="filters-container animate-fade-in">
+            <div class="filters">
+                <div class="filter-group">
+                    <label><i class="fas fa-filter"></i> Food Type</label>
+                    <select id="foodTypeFilter">
+                        <option value="">All Types</option>
+                        <option value="Veg">Vegetarian</option>
+                        <option value="Non-Veg">Non-Vegetarian</option>
+                        <option value="Jain">Jain</option>
+                        <option value="Diet">Diet Food</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label><i class="fas fa-rupee-sign"></i> Price Range</label>
+                    <select id="priceFilter">
+                        <option value="">Any Price</option>
+                        <option value="0-100">Under ₹100</option>
+                        <option value="101-150">₹101 - ₹150</option>
+                        <option value="151-200">₹151 - ₹200</option>
+                        <option value="201-250">₹201 - ₹250</option>
+                        <option value="251-300">₹251 - ₹300</option>
+                        <option value="301+">Above ₹300</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label><i class="fas fa-star"></i> Minimum Rating</label>
+                    <select id="ratingFilter">
+                        <option value="">Any Rating</option>
+                        <option value="4">4+ Stars</option>
+                        <option value="4.5">4.5+ Stars</option>
+                        <option value="4.8">4.8+ Stars</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Location</label>
+                    <input type="text" id="locationFilter" placeholder="Enter area...">
+                </div>
+            </div>
+            
+            <div class="filter-actions">
+                <button class="filter-btn" onclick="applyFilters()">
+                    <i class="fas fa-search"></i> Apply Filters
+                </button>
+                <button class="reset-btn" onclick="resetFilters()">
+                    <i class="fas fa-redo"></i> Reset All
+                </button>
+            </div>
+        </div>
+        
+        <!-- Quick Filters -->
+        <div class="quick-filters">
+            <button class="quick-filter-tag active" onclick="applyQuickFilter('all')">
+                <i class="fas fa-utensils"></i> All Meals
+            </button>
+            <button class="quick-filter-tag" onclick="applyQuickFilter('veg')">
+                <i class="fas fa-seedling"></i> Vegetarian
+            </button>
+            <button class="quick-filter-tag" onclick="applyQuickFilter('nonveg')">
+                <i class="fas fa-drumstick-bite"></i> Non-Veg
+            </button>
+            <button class="quick-filter-tag" onclick="applyQuickFilter('jain')">
+                <i class="fas fa-leaf"></i> Jain
+            </button>
+            <button class="quick-filter-tag" onclick="applyQuickFilter('diet')">
+                <i class="fas fa-apple-alt"></i> Diet Food
+            </button>
+            <button class="quick-filter-tag" onclick="applyQuickFilter('fast')">
+                <i class="fas fa-bolt"></i> Fast Delivery
+            </button>
+            <button class="quick-filter-tag" onclick="applyQuickFilter('popular')">
+                <i class="fas fa-fire"></i> Popular
+            </button>
+            <button class="quick-filter-tag" onclick="applyQuickFilter('budget')">
+                <i class="fas fa-wallet"></i> Budget Friendly
+            </button>
+        </div>
+        
+        <!-- View Toggle and Sort Options -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <div class="view-toggle">
+                <button class="view-btn active" onclick="changeView('grid')">
+                    <i class="fas fa-th"></i>
+                </button>
+                <button class="view-btn" onclick="changeView('list')">
+                    <i class="fas fa-list"></i>
+                </button>
+            </div>
+            
+            <div class="sort-options">
+                <button class="sort-btn active" onclick="sortTiffins('popular')">
+                    <i class="fas fa-fire"></i> Most Popular
+                </button>
+                <button class="sort-btn" onclick="sortTiffins('rating')">
+                    <i class="fas fa-star"></i> Highest Rated
+                </button>
+                <button class="sort-btn" onclick="sortTiffins('price_low')">
+                    <i class="fas fa-arrow-down"></i> Price: Low to High
+                </button>
+                <button class="sort-btn" onclick="sortTiffins('price_high')">
+                    <i class="fas fa-arrow-up"></i> Price: High to Low
+                </button>
+                <button class="sort-btn" onclick="sortTiffins('delivery')">
+                    <i class="fas fa-bolt"></i> Fastest Delivery
+                </button>
+            </div>
+        </div>
+        
+        <!-- Results Count -->
+        <div style="margin-bottom: 20px; color: #666; font-size: 0.875rem;" id="resultsCount">
+            Showing <span id="showingCount">0</span> of <span id="totalCount">0</span> tiffin services
+        </div>
+        
+        <!-- Grid View (Default) -->
+        <div class="tiffin-grid" id="tiffinGrid">
+            <!-- Tiffins will be loaded here -->
+        </div>
+        
+        <!-- List View (Hidden by default) -->
+        <div class="tiffin-list-view" id="tiffinList" style="display: none;">
+            <!-- List view tiffins will be loaded here -->
+        </div>
+        
+        <!-- Loading State -->
+        <div class="loading" id="loadingState" style="display: none;">
+            <span class="loader"></span>
+        </div>
+        
+        <div class="pagination" id="pagination">
+            <!-- Pagination will be loaded here -->
+        </div>
+    </section>
+
+    <script>
+        // ===== NAVIGATION FUNCTIONALITY =====
+        document.addEventListener('DOMContentLoaded', function() {
+            initNavigation();
+            loadTiffins();
+            checkLoginStatus();
+            updateCartCount();
+            checkUrlFilters();
+            updateResultsCount();
+        });
+
+        function initNavigation() {
+            const navbar = document.getElementById('navbar');
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            const mobileSearchBtn = document.getElementById('mobileSearchBtn');
+            const searchContainer = document.getElementById('searchContainer');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const searchBox = document.getElementById('searchBox');
+            const searchBtn = document.getElementById('searchBtn');
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Mobile menu toggle
+            menuToggle.addEventListener('click', function() {
+                menuToggle.classList.toggle('active');
+                navMenu.classList.toggle('active');
+                
+                // Close search if open
+                if (searchContainer.classList.contains('active')) {
+                    searchContainer.classList.remove('active');
+                }
+            });
+
+            // Mobile search toggle
+            mobileSearchBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                searchContainer.classList.toggle('active');
+                navMenu.classList.remove('active');
+                menuToggle.classList.remove('active');
+                
+                // Focus on search input when opened
+                if (searchContainer.classList.contains('active')) {
+                    setTimeout(() => {
+                        searchBox.focus();
+                    }, 100);
+                }
+            });
+
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(event) {
+                // Close mobile menu
+                if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+                    navMenu.classList.remove('active');
+                    menuToggle.classList.remove('active');
+                }
+                
+                // Close search if clicking outside
+                if (!searchContainer.contains(event.target) && 
+                    !mobileSearchBtn.contains(event.target) &&
+                    window.innerWidth <= 768) {
+                    searchContainer.classList.remove('active');
+                }
+            });
+
+            // Close mobile menu on link click
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        navMenu.classList.remove('active');
+                        menuToggle.classList.remove('active');
+                        searchContainer.classList.remove('active');
+                    }
+                });
+            });
+
+            // Search functionality
+            function performSearch() {
+                const query = searchBox.value.trim();
+                if (query) {
+                    // Close search on mobile after search
+                    if (window.innerWidth <= 768) {
+                        searchContainer.classList.remove('active');
+                    }
+                    document.getElementById('locationFilter').value = query;
+                    applyFilters();
+                }
+            }
+
+            searchBtn.addEventListener('click', performSearch);
+            searchBox.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        }
+
+        // ===== IMAGE URL GENERATOR =====
+        const foodImages = {
+            'Veg': [
+                'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1490818387583-1baba5e638af?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1473093226795-af9932fe5856?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1534939561126-855b8675edd7?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1490818387583-1baba5e638af?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&h=300&fit=crop'
+            ],
+            'Non-Veg': [
+                'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1544025162-d76694265947?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1544025162-d76694265947?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1544025162-d76694265947?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=300&fit=crop'
+            ],
+            'Jain': [
+                'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1490818387583-1baba5e638af?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1473093226795-af9932fe5856?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1490818387583-1baba5e638af?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1473093226795-af9932fe5856?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1490818387583-1baba5e638af?w=400&h=300&fit=crop'
+            ],
+            'Diet': [
+                'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1490818387583-1baba5e638af?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1490818387583-1baba5e638af?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1490818387583-1baba5e638af?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=400&h=300&fit=crop',
+                'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&h=300&fit=crop'
+            ]
+        };
+
+        function getTiffinImage(tiffinId, foodType) {
+            // Use tiffin ID to get a consistent image for each tiffin
+            const typeImages = foodImages[foodType] || foodImages['Veg'];
+            const index = (tiffinId - 1) % typeImages.length;
+            return typeImages[index];
+        }
+
+        // ===== TIFFIN DATA =====
+        const allTiffins = [
+            // ===== VEGETARIAN (21 items) =====
+            {
+                id: 1,
+                name: "Maa Ki Rasoi",
+                description: "Home-style vegetarian meals with traditional recipes passed down through generations.",
+                rating: 4.5,
+                reviews: 245,
+                price: 150,
+                type: "Veg",
+                location: "South Delhi",
+                deliveryTime: "30-40 mins",
+                minOrder: 1,
+                isFeatured: true,
+                tags: ["Popular", "Family Style", "Traditional"]
+            },
+            {
+                id: 2,
+                name: "Pure Veg Paradise",
+                description: "100% vegetarian meals with seasonal vegetables and authentic spices.",
+                rating: 4.8,
+                reviews: 312,
+                price: 180,
+                type: "Veg",
+                location: "Central Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 1,
+                isFeatured: true,
+                tags: ["Sattvic", "Pure Veg", "Fresh"]
+            },
+            {
+                id: 3,
+                name: "Dabba Express",
+                description: "Quick and delicious meals for working professionals. Office delivery available.",
+                rating: 4.2,
+                reviews: 98,
+                price: 120,
+                type: "Veg",
+                location: "East Delhi",
+                deliveryTime: "25-35 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Quick", "Office Delivery", "Express"]
+            },
+            {
+                id: 4,
+                name: "Swad Anokha",
+                description: "Unique fusion recipes combining traditional and modern cooking styles.",
+                rating: 4.4,
+                reviews: 87,
+                price: 170,
+                type: "Veg",
+                location: "Central Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Fusion", "Creative", "Modern"]
+            },
+            {
+                id: 5,
+                name: "Home Kitchen",
+                description: "Simple, healthy and delicious meals just like home cooked food.",
+                rating: 4.1,
+                reviews: 75,
+                price: 140,
+                type: "Veg",
+                location: "North Delhi",
+                deliveryTime: "30-40 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Simple", "Healthy", "Home-style"]
+            },
+            {
+                id: 6,
+                name: "Green Plates",
+                description: "Organic vegetarian meals sourced from local farms and organic markets.",
+                rating: 4.6,
+                reviews: 89,
+                price: 220,
+                type: "Veg",
+                location: "South Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 1,
+                isFeatured: true,
+                tags: ["Organic", "Farm Fresh", "Eco-friendly"]
+            },
+            {
+                id: 7,
+                name: "Spice Garden",
+                description: "Traditional North Indian vegetarian cuisine with rich spices and flavors.",
+                rating: 4.3,
+                reviews: 112,
+                price: 160,
+                type: "Veg",
+                location: "West Delhi",
+                deliveryTime: "30-40 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Spicy", "North Indian", "Traditional"]
+            },
+            {
+                id: 8,
+                name: "Veggie Delight",
+                description: "Creative vegetarian dishes with innovative recipes and presentation.",
+                rating: 4.5,
+                reviews: 78,
+                price: 190,
+                type: "Veg",
+                location: "South Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Creative", "Innovative", "Gourmet"]
+            },
+            {
+                id: 9,
+                name: "Sattvic Meals",
+                description: "Ayurvedic inspired vegetarian meals for balanced nutrition and wellness.",
+                rating: 4.7,
+                reviews: 145,
+                price: 200,
+                type: "Veg",
+                location: "Central Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 1,
+                isFeatured: true,
+                tags: ["Ayurvedic", "Wellness", "Sattvic"]
+            },
+            {
+                id: 10,
+                name: "Farm Fresh",
+                description: "Direct from farm to table vegetarian meals with zero preservatives.",
+                rating: 4.4,
+                reviews: 92,
+                price: 175,
+                type: "Veg",
+                location: "East Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Farm to Table", "Fresh", "Preservative-free"]
+            },
+            {
+                id: 11,
+                name: "Comfort Kitchen",
+                description: "Hearty vegetarian comfort food that reminds you of home.",
+                rating: 4.2,
+                reviews: 67,
+                price: 155,
+                type: "Veg",
+                location: "North Delhi",
+                deliveryTime: "30-40 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Comfort Food", "Hearty", "Home-style"]
+            },
+            {
+                id: 12,
+                name: "Royal Veg",
+                description: "Premium vegetarian meals with exotic ingredients and royal recipes.",
+                rating: 4.8,
+                reviews: 210,
+                price: 250,
+                type: "Veg",
+                location: "South Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Premium", "Royal", "Exotic"]
+            },
+            {
+                id: 13,
+                name: "Quick Bites",
+                description: "Fast vegetarian meals for busy people who value time and health.",
+                rating: 4.0,
+                reviews: 85,
+                price: 130,
+                type: "Veg",
+                location: "West Delhi",
+                deliveryTime: "20-30 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Fast", "Busy Lifestyle", "Quick"]
+            },
+            {
+                id: 14,
+                name: "Traditional Tiffin",
+                description: "Classic vegetarian meals following traditional cooking methods.",
+                rating: 4.6,
+                reviews: 178,
+                price: 165,
+                type: "Veg",
+                location: "Central Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Classic", "Traditional", "Authentic"]
+            },
+            {
+                id: 15,
+                name: "Green Planet",
+                description: "Sustainable vegetarian meals with eco-friendly packaging and practices.",
+                rating: 4.7,
+                reviews: 124,
+                price: 195,
+                type: "Veg",
+                location: "South Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 1,
+                isFeatured: true,
+                tags: ["Sustainable", "Eco-friendly", "Green"]
+            },
+            {
+                id: 16,
+                name: "Seasonal Specials",
+                description: "Vegetarian meals featuring seasonal vegetables and fruits.",
+                rating: 4.3,
+                reviews: 96,
+                price: 170,
+                type: "Veg",
+                location: "East Delhi",
+                deliveryTime: "30-40 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Seasonal", "Fresh Produce", "Local"]
+            },
+            {
+                id: 17,
+                name: "Veggie Fusion",
+                description: "International vegetarian cuisine with Indian flavors fusion.",
+                rating: 4.5,
+                reviews: 132,
+                price: 210,
+                type: "Veg",
+                location: "Central Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["International", "Fusion", "Global"]
+            },
+            {
+                id: 18,
+                name: "Healthy Greens",
+                description: "Nutrient-packed vegetarian meals for optimal health and vitality.",
+                rating: 4.6,
+                reviews: 156,
+                price: 185,
+                type: "Veg",
+                location: "North Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 1,
+                isFeatured: true,
+                tags: ["Nutrient-rich", "Healthy", "Vitality"]
+            },
+            {
+                id: 19,
+                name: "Simple Pleasures",
+                description: "Minimalist vegetarian meals focusing on natural flavors and simplicity.",
+                rating: 4.2,
+                reviews: 88,
+                price: 145,
+                type: "Veg",
+                location: "West Delhi",
+                deliveryTime: "30-40 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Minimalist", "Simple", "Natural"]
+            },
+            {
+                id: 20,
+                name: "Veggie Supreme",
+                description: "Gourmet vegetarian meals with premium ingredients and expert preparation.",
+                rating: 4.9,
+                reviews: 234,
+                price: 280,
+                type: "Veg",
+                location: "South Delhi",
+                deliveryTime: "45-55 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Gourmet", "Premium", "Expert"]
+            },
+            {
+                id: 21,
+                name: "Everyday Veg",
+                description: "Reliable vegetarian meals for daily consumption with variety.",
+                rating: 4.1,
+                reviews: 102,
+                price: 135,
+                type: "Veg",
+                location: "All Delhi",
+                deliveryTime: "30-40 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Daily", "Reliable", "Variety"]
+            },
+
+            // ===== NON-VEGETARIAN (21 items) =====
+            {
+                id: 22,
+                name: "Royal Non-Veg",
+                description: "Delicious non-vegetarian delicacies with premium quality chicken and mutton dishes.",
+                rating: 4.3,
+                reviews: 167,
+                price: 250,
+                type: "Non-Veg",
+                location: "West Delhi",
+                deliveryTime: "45-55 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Premium", "Tandoori", "Non-Veg"]
+            },
+            {
+                id: 23,
+                name: "Coastal Delights",
+                description: "Authentic coastal cuisine with fresh seafood options. Special fish curries.",
+                rating: 4.7,
+                reviews: 210,
+                price: 280,
+                type: "Non-Veg",
+                location: "West Delhi",
+                deliveryTime: "50-60 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Seafood", "Coastal", "Authentic"]
+            },
+            {
+                id: 24,
+                name: "Gourmet Meals",
+                description: "Premium gourmet meals with international cuisine options.",
+                rating: 4.9,
+                reviews: 156,
+                price: 300,
+                type: "Non-Veg",
+                location: "South Delhi",
+                deliveryTime: "45-55 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Gourmet", "Premium", "International"]
+            },
+            {
+                id: 25,
+                name: "Spicy Treats",
+                description: "Authentic North Indian non-vegetarian cuisine with perfect blend of spices.",
+                rating: 4.4,
+                reviews: 132,
+                price: 260,
+                type: "Non-Veg",
+                location: "East Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Spicy", "North Indian", "Authentic"]
+            },
+            {
+                id: 26,
+                name: "Chicken Special",
+                description: "Specialized in various chicken preparations from curry to grilled.",
+                rating: 4.5,
+                reviews: 189,
+                price: 220,
+                type: "Non-Veg",
+                location: "North Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Chicken", "Variety", "Special"]
+            },
+            {
+                id: 27,
+                name: "Mutton Magic",
+                description: "Expertly cooked mutton dishes with traditional recipes and techniques.",
+                rating: 4.6,
+                reviews: 145,
+                price: 320,
+                type: "Non-Veg",
+                location: "Central Delhi",
+                deliveryTime: "50-60 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Mutton", "Traditional", "Expert"]
+            },
+            {
+                id: 28,
+                name: "Fish Fantasy",
+                description: "Fresh fish preparations with coastal and Bengali influences.",
+                rating: 4.7,
+                reviews: 178,
+                price: 270,
+                type: "Non-Veg",
+                location: "South Delhi",
+                deliveryTime: "45-55 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Fish", "Coastal", "Bengali"]
+            },
+            {
+                id: 29,
+                name: "BBQ Masters",
+                description: "Specialized in grilled and barbecued non-vegetarian dishes.",
+                rating: 4.8,
+                reviews: 203,
+                price: 290,
+                type: "Non-Veg",
+                location: "West Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["BBQ", "Grilled", "Special"]
+            },
+            {
+                id: 30,
+                name: "Kebab Kingdom",
+                description: "Authentic kebabs from different regions of India and Middle East.",
+                rating: 4.5,
+                reviews: 167,
+                price: 240,
+                type: "Non-Veg",
+                location: "Central Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Kebabs", "Authentic", "Regional"]
+            },
+            {
+                id: 31,
+                name: "Curry Corner",
+                description: "Rich and flavorful non-vegetarian curries with traditional recipes.",
+                rating: 4.3,
+                reviews: 134,
+                price: 230,
+                type: "Non-Veg",
+                location: "East Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Curry", "Rich", "Traditional"]
+            },
+            {
+                id: 32,
+                name: "Protein Power",
+                description: "High protein non-vegetarian meals for fitness enthusiasts.",
+                rating: 4.6,
+                reviews: 156,
+                price: 250,
+                type: "Non-Veg",
+                location: "South Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["High Protein", "Fitness", "Healthy"]
+            },
+            {
+                id: 33,
+                name: "Biriyani House",
+                description: "Specialized in various biriyani preparations with authentic flavors.",
+                rating: 4.7,
+                reviews: 245,
+                price: 280,
+                type: "Non-Veg",
+                location: "All Delhi",
+                deliveryTime: "45-55 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Biriyani", "Authentic", "Special"]
+            },
+            {
+                id: 34,
+                name: "Tandoori Tales",
+                description: "Traditional tandoori preparations with smoky flavors and aromas.",
+                rating: 4.4,
+                reviews: 178,
+                price: 260,
+                type: "Non-Veg",
+                location: "North Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Tandoori", "Smoky", "Traditional"]
+            },
+            {
+                id: 35,
+                name: "Coastal Catch",
+                description: "Fresh seafood specialties with authentic coastal recipes.",
+                rating: 4.8,
+                reviews: 189,
+                price: 310,
+                type: "Non-Veg",
+                location: "West Delhi",
+                deliveryTime: "50-60 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Seafood", "Fresh", "Coastal"]
+            },
+            {
+                id: 36,
+                name: "Non-Veg Express",
+                description: "Quick non-vegetarian meals for working professionals.",
+                rating: 4.2,
+                reviews: 112,
+                price: 200,
+                type: "Non-Veg",
+                location: "East Delhi",
+                deliveryTime: "30-40 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Quick", "Express", "Office"]
+            },
+            {
+                id: 37,
+                name: "Royal Feast",
+                description: "Premium non-vegetarian thalis with multiple dishes and flavors.",
+                rating: 4.9,
+                reviews: 267,
+                price: 350,
+                type: "Non-Veg",
+                location: "South Delhi",
+                deliveryTime: "50-60 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Thali", "Premium", "Royal"]
+            },
+            {
+                id: 38,
+                name: "Spice Route",
+                description: "Non-vegetarian dishes with historical spice route influences.",
+                rating: 4.5,
+                reviews: 145,
+                price: 270,
+                type: "Non-Veg",
+                location: "Central Delhi",
+                deliveryTime: "45-55 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Historical", "Spices", "Route"]
+            },
+            {
+                id: 39,
+                name: "Meat Masters",
+                description: "Expertly cooked meat dishes with perfect tenderness and flavor.",
+                rating: 4.6,
+                reviews: 178,
+                price: 290,
+                type: "Non-Veg",
+                location: "West Delhi",
+                deliveryTime: "45-55 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Expert", "Tender", "Meat"]
+            },
+            {
+                id: 40,
+                name: "Quick Protein",
+                description: "Fast protein-rich non-vegetarian meals for active lifestyles.",
+                rating: 4.3,
+                reviews: 123,
+                price: 210,
+                type: "Non-Veg",
+                location: "North Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Protein", "Fast", "Active"]
+            },
+            {
+                id: 41,
+                name: "Global Non-Veg",
+                description: "International non-vegetarian cuisine from around the world.",
+                rating: 4.7,
+                reviews: 198,
+                price: 320,
+                type: "Non-Veg",
+                location: "South Delhi",
+                deliveryTime: "50-60 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Global", "International", "World"]
+            },
+            {
+                id: 42,
+                name: "Everyday Non-Veg",
+                description: "Daily non-vegetarian meals with rotating menu and variety.",
+                rating: 4.2,
+                reviews: 156,
+                price: 230,
+                type: "Non-Veg",
+                location: "All Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Daily", "Variety", "Rotating"]
+            },
+
+            // ===== JAIN (21 items) =====
+            {
+                id: 43,
+                name: "Jain Special",
+                description: "100% Jain food with no onion, no garlic, following strict Jain principles.",
+                rating: 4.8,
+                reviews: 312,
+                price: 180,
+                type: "Jain",
+                location: "Central Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 1,
+                isFeatured: true,
+                tags: ["Jain Special", "Sattvic", "Pure Veg"]
+            },
+            {
+                id: 44,
+                name: "Jain Paradise",
+                description: "Pure Jain meals prepared with Jain community recipes and techniques.",
+                rating: 4.7,
+                reviews: 189,
+                price: 190,
+                type: "Jain",
+                location: "South Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 1,
+                isFeatured: true,
+                tags: ["Pure Jain", "Community", "Traditional"]
+            },
+            {
+                id: 45,
+                name: "Jain Kitchen",
+                description: "Simple Jain meals following strict dietary restrictions and principles.",
+                rating: 4.5,
+                reviews: 145,
+                price: 170,
+                type: "Jain",
+                location: "West Delhi",
+                deliveryTime: "30-40 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Simple", "Strict", "Dietary"]
+            },
+            {
+                id: 46,
+                name: "Jain Delights",
+                description: "Delicious Jain meals with creative recipes within dietary restrictions.",
+                rating: 4.6,
+                reviews: 167,
+                price: 200,
+                type: "Jain",
+                location: "North Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 1,
+                isFeatured: true,
+                tags: ["Delicious", "Creative", "Restricted"]
+            },
+            {
+                id: 47,
+                name: "Sattvic Jain",
+                description: "Sattvic Jain meals promoting peace, purity and spiritual wellness.",
+                rating: 4.8,
+                reviews: 234,
+                price: 210,
+                type: "Jain",
+                location: "Central Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 1,
+                isFeatured: true,
+                tags: ["Sattvic", "Spiritual", "Wellness"]
+            },
+            {
+                id: 48,
+                name: "Jain Express",
+                description: "Quick Jain meals for working professionals following Jain principles.",
+                rating: 4.3,
+                reviews: 98,
+                price: 160,
+                type: "Jain",
+                location: "East Delhi",
+                deliveryTime: "25-35 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Quick", "Office", "Professional"]
+            },
+            {
+                id: 49,
+                name: "Pure Jain Food",
+                description: "Strictly Jain meals with certified ingredients and preparation methods.",
+                rating: 4.9,
+                reviews: 278,
+                price: 220,
+                type: "Jain",
+                location: "South Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 1,
+                isFeatured: true,
+                tags: ["Pure", "Certified", "Strict"]
+            },
+            {
+                id: 50,
+                name: "Jain Traditions",
+                description: "Traditional Jain recipes passed down through generations.",
+                rating: 4.7,
+                reviews: 189,
+                price: 195,
+                type: "Jain",
+                location: "Central Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Traditional", "Generational", "Recipes"]
+            },
+            {
+                id: 51,
+                name: "Jain Wellness",
+                description: "Health-focused Jain meals for physical and spiritual well-being.",
+                rating: 4.6,
+                reviews: 156,
+                price: 205,
+                type: "Jain",
+                location: "West Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 1,
+                isFeatured: true,
+                tags: ["Wellness", "Health", "Spiritual"]
+            },
+            {
+                id: 52,
+                name: "Jain Fresh",
+                description: "Fresh Jain meals prepared daily with seasonal vegetables.",
+                rating: 4.4,
+                reviews: 123,
+                price: 175,
+                type: "Jain",
+                location: "North Delhi",
+                deliveryTime: "30-40 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Fresh", "Seasonal", "Daily"]
+            },
+            {
+                id: 53,
+                name: "Jain Gourmet",
+                description: "Premium Jain meals with gourmet preparation and presentation.",
+                rating: 4.8,
+                reviews: 201,
+                price: 250,
+                type: "Jain",
+                location: "South Delhi",
+                deliveryTime: "45-55 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Gourmet", "Premium", "Presentation"]
+            },
+            {
+                id: 54,
+                name: "Jain Comfort",
+                description: "Comforting Jain meals that feel like home-cooked food.",
+                rating: 4.5,
+                reviews: 167,
+                price: 180,
+                type: "Jain",
+                location: "East Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Comfort", "Home-style", "Warm"]
+            },
+            {
+                id: 55,
+                name: "Jain Seasonal",
+                description: "Jain meals featuring seasonal produce and traditional recipes.",
+                rating: 4.6,
+                reviews: 145,
+                price: 190,
+                type: "Jain",
+                location: "Central Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 1,
+                isFeatured: true,
+                tags: ["Seasonal", "Produce", "Traditional"]
+            },
+            {
+                id: 56,
+                name: "Jain Simple",
+                description: "Minimalist Jain meals focusing on purity and simplicity.",
+                rating: 4.3,
+                reviews: 112,
+                price: 165,
+                type: "Jain",
+                location: "West Delhi",
+                deliveryTime: "30-40 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Minimalist", "Simple", "Purity"]
+            },
+            {
+                id: 57,
+                name: "Jain Royal",
+                description: "Royal Jain meals inspired by traditional Jain royal cuisine.",
+                rating: 4.9,
+                reviews: 245,
+                price: 280,
+                type: "Jain",
+                location: "South Delhi",
+                deliveryTime: "45-55 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Royal", "Traditional", "Inspired"]
+            },
+            {
+                id: 58,
+                name: "Jain Daily",
+                description: "Daily Jain meals with rotating menu and variety.",
+                rating: 4.2,
+                reviews: 134,
+                price: 170,
+                type: "Jain",
+                location: "All Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Daily", "Rotating", "Variety"]
+            },
+            {
+                id: 59,
+                name: "Jain Healthy",
+                description: "Healthy Jain meals with balanced nutrition and portion control.",
+                rating: 4.7,
+                reviews: 189,
+                price: 195,
+                type: "Jain",
+                location: "North Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 1,
+                isFeatured: true,
+                tags: ["Healthy", "Balanced", "Portion"]
+            },
+            {
+                id: 60,
+                name: "Jain Traditional",
+                description: "Traditional Jain meals following age-old recipes and methods.",
+                rating: 4.6,
+                reviews: 178,
+                price: 185,
+                type: "Jain",
+                location: "Central Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Traditional", "Age-old", "Methods"]
+            },
+            {
+                id: 61,
+                name: "Jain Festive",
+                description: "Special Jain meals for festivals and celebrations.",
+                rating: 4.8,
+                reviews: 156,
+                price: 230,
+                type: "Jain",
+                location: "South Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Festive", "Celebrations", "Special"]
+            },
+            {
+                id: 62,
+                name: "Jain Pure",
+                description: "Pure Jain meals with certified organic ingredients.",
+                rating: 4.7,
+                reviews: 167,
+                price: 210,
+                type: "Jain",
+                location: "West Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Pure", "Organic", "Certified"]
+            },
+            {
+                id: 63,
+                name: "Jain Modern",
+                description: "Modern Jain meals with contemporary recipes and presentation.",
+                rating: 4.5,
+                reviews: 123,
+                price: 200,
+                type: "Jain",
+                location: "East Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 1,
+                isFeatured: false,
+                tags: ["Modern", "Contemporary", "Presentation"]
+            },
+
+            // ===== DIET FOOD (21 items) =====
+            {
+                id: 64,
+                name: "Healthy Bites",
+                description: "Diet conscious meals with nutrition tracking. Calorie counted meals for weight management.",
+                rating: 4.7,
+                reviews: 189,
+                price: 200,
+                type: "Diet",
+                location: "North Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Weight Loss", "Keto", "Healthy"]
+            },
+            {
+                id: 65,
+                name: "Fit Feast",
+                description: "High protein meals for gym enthusiasts. Customizable macros available.",
+                rating: 4.6,
+                reviews: 143,
+                price: 220,
+                type: "Diet",
+                location: "South Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 3,
+                isFeatured: false,
+                tags: ["High Protein", "Gym Diet", "Fitness"]
+            },
+            {
+                id: 66,
+                name: "Diet Delight",
+                description: "Delicious diet meals that don't compromise on taste or nutrition.",
+                rating: 4.5,
+                reviews: 167,
+                price: 210,
+                type: "Diet",
+                location: "Central Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Delicious", "Tasty", "Nutrition"]
+            },
+            {
+                id: 67,
+                name: "Weight Watchers",
+                description: "Calorie-controlled meals specifically designed for weight loss.",
+                rating: 4.8,
+                reviews: 234,
+                price: 230,
+                type: "Diet",
+                location: "South Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Weight Loss", "Calorie", "Controlled"]
+            },
+            {
+                id: 68,
+                name: "Keto Kitchen",
+                description: "Specialized keto meals with perfect macros for ketosis.",
+                rating: 4.7,
+                reviews: 189,
+                price: 250,
+                type: "Diet",
+                location: "West Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Keto", "Ketosis", "Low Carb"]
+            },
+            {
+                id: 69,
+                name: "Protein Power",
+                description: "High protein diet meals for muscle building and recovery.",
+                rating: 4.6,
+                reviews: 156,
+                price: 240,
+                type: "Diet",
+                location: "North Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Protein", "Muscle", "Recovery"]
+            },
+            {
+                id: 70,
+                name: "Low Carb Life",
+                description: "Low carbohydrate meals for sustainable weight management.",
+                rating: 4.5,
+                reviews: 178,
+                price: 220,
+                type: "Diet",
+                location: "Central Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Low Carb", "Sustainable", "Management"]
+            },
+            {
+                id: 71,
+                name: "Diabetic Friendly",
+                description: "Specially designed meals for diabetic patients with controlled sugar.",
+                rating: 4.8,
+                reviews: 201,
+                price: 230,
+                type: "Diet",
+                location: "South Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Diabetic", "Sugar", "Controlled"]
+            },
+            {
+                id: 72,
+                name: "Heart Healthy",
+                description: "Low sodium, low cholesterol meals for heart health.",
+                rating: 4.7,
+                reviews: 167,
+                price: 240,
+                type: "Diet",
+                location: "West Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Heart", "Low Sodium", "Cholesterol"]
+            },
+            {
+                id: 73,
+                name: "Paleo Plates",
+                description: "Paleo diet meals following ancestral eating patterns.",
+                rating: 4.6,
+                reviews: 145,
+                price: 260,
+                type: "Diet",
+                location: "North Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Paleo", "Ancestral", "Patterns"]
+            },
+            {
+                id: 74,
+                name: "Vegan Diet",
+                description: "Plant-based vegan diet meals for ethical and health reasons.",
+                rating: 4.5,
+                reviews: 134,
+                price: 210,
+                type: "Diet",
+                location: "Central Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Vegan", "Plant-based", "Ethical"]
+            },
+            {
+                id: 75,
+                name: "Gluten Free",
+                description: "Gluten-free diet meals for gluten intolerance and celiac disease.",
+                rating: 4.8,
+                reviews: 189,
+                price: 230,
+                type: "Diet",
+                location: "South Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Gluten-free", "Intolerance", "Celiac"]
+            },
+            {
+                id: 76,
+                name: "Detox Diet",
+                description: "Cleansing and detoxifying meals for body purification.",
+                rating: 4.4,
+                reviews: 123,
+                price: 200,
+                type: "Diet",
+                location: "East Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Detox", "Cleansing", "Purification"]
+            },
+            {
+                id: 77,
+                name: "Athlete's Diet",
+                description: "Performance-focused meals for athletes and sports persons.",
+                rating: 4.7,
+                reviews: 156,
+                price: 270,
+                type: "Diet",
+                location: "West Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Athlete", "Performance", "Sports"]
+            },
+            {
+                id: 78,
+                name: "Mediterranean",
+                description: "Mediterranean diet meals for heart health and longevity.",
+                rating: 4.6,
+                reviews: 167,
+                price: 240,
+                type: "Diet",
+                location: "Central Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Mediterranean", "Longevity", "Heart"]
+            },
+            {
+                id: 79,
+                name: "Intermittent Fasting",
+                description: "Meals designed for intermittent fasting protocols.",
+                rating: 4.5,
+                reviews: 145,
+                price: 220,
+                type: "Diet",
+                location: "North Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Fasting", "Intermittent", "Protocols"]
+            },
+            {
+                id: 80,
+                name: "Portion Control",
+                description: "Pre-portioned meals for calorie control and weight management.",
+                rating: 4.7,
+                reviews: 178,
+                price: 230,
+                type: "Diet",
+                location: "South Delhi",
+                deliveryTime: "40-50 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Portion", "Control", "Calorie"]
+            },
+            {
+                id: 81,
+                name: "Nutritionist Approved",
+                description: "Meals designed and approved by certified nutritionists.",
+                rating: 4.9,
+                reviews: 234,
+                price: 280,
+                type: "Diet",
+                location: "West Delhi",
+                deliveryTime: "45-55 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Nutritionist", "Approved", "Certified"]
+            },
+            {
+                id: 82,
+                name: "Balanced Diet",
+                description: "Perfectly balanced meals with all essential nutrients.",
+                rating: 4.6,
+                reviews: 189,
+                price: 220,
+                type: "Diet",
+                location: "Central Delhi",
+                deliveryTime: "35-45 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Balanced", "Nutrients", "Essential"]
+            },
+            {
+                id: 83,
+                name: "Diet Express",
+                description: "Quick diet meals for busy professionals watching their weight.",
+                rating: 4.3,
+                reviews: 112,
+                price: 200,
+                type: "Diet",
+                location: "East Delhi",
+                deliveryTime: "30-40 mins",
+                minOrder: 2,
+                isFeatured: false,
+                tags: ["Quick", "Busy", "Professional"]
+            },
+            {
+                id: 84,
+                name: "Custom Diet",
+                description: "Customizable diet meals based on individual requirements.",
+                rating: 4.8,
+                reviews: 201,
+                price: 300,
+                type: "Diet",
+                location: "South Delhi",
+                deliveryTime: "45-55 mins",
+                minOrder: 2,
+                isFeatured: true,
+                tags: ["Custom", "Individual", "Requirements"]
+            }
+        ];
+
+        let currentPage = 1;
+        const itemsPerPage = 12;
+        let filteredTiffins = [...allTiffins];
+        let currentSort = 'popular';
+        let currentView = 'grid';
+        let currentQuickFilter = 'all';
+
+        // ===== TIFFIN LISTING FUNCTIONS =====
+        function loadTiffins() {
+            const gridContainer = document.getElementById('tiffinGrid');
+            const listContainer = document.getElementById('tiffinList');
+            const loadingState = document.getElementById('loadingState');
+            
+            // Show loading
+            loadingState.style.display = 'flex';
+            gridContainer.innerHTML = '';
+            listContainer.innerHTML = '';
+            
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const currentTiffins = filteredTiffins.slice(startIndex, endIndex);
+            
+            setTimeout(() => {
+                loadingState.style.display = 'none';
+                
+                if (currentTiffins.length === 0) {
+                    gridContainer.innerHTML = `
+                        <div class="no-results animate-fade-in">
+                            <i class="fas fa-utensils"></i>
+                            <h3>No tiffin services found</h3>
+                            <p>Try adjusting your filters or search criteria</p>
+                            <button onclick="resetFilters()" class="filter-btn" style="margin-top: 20px;">
+                                <i class="fas fa-redo"></i> Reset Filters
+                            </button>
+                        </div>
+                    `;
+                    document.getElementById('pagination').innerHTML = '';
+                    updateResultsCount();
+                    return;
+                }
+                
+                // Render grid view
+                gridContainer.innerHTML = currentTiffins.map((tiffin, index) => `
+                    <div class="tiffin-card animate-fade-in" data-id="${tiffin.id}" style="animation-delay: ${index * 0.1}s;" onclick="viewTiffinDetails(${tiffin.id})">
+                        ${tiffin.isFeatured ? '<div class="tiffin-badge">Featured</div>' : ''}
+                        <div class="tiffin-image">
+                            <img src="${getTiffinImage(tiffin.id, tiffin.type)}" alt="${tiffin.name}" loading="lazy" onerror="this.onerror=null; this.src=''; this.parentElement.innerHTML='<div class=\'image-fallback\'><i class=\'fas fa-utensils\'></i></div>';">
+                            <div class="image-fallback" style="display: none;">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                        </div>
+                        <div class="tiffin-info">
+                            <div class="tiffin-header">
+                                <h3>${tiffin.name}</h3>
+                                <span class="food-type ${tiffin.type.toLowerCase().replace('-', '')}">${tiffin.type}</span>
+                            </div>
+                            <div class="rating">
+                                <div>
+                                    ${getStarRating(tiffin.rating)}
+                                    <span>${tiffin.rating} (${tiffin.reviews} reviews)</span>
+                                </div>
+                            </div>
+                            <p class="description">${tiffin.description}</p>
+                            <p class="location">
+                                <i class="fas fa-map-marker-alt"></i> ${tiffin.location}
+                                <span style="margin-left: 15px;">
+                                    <i class="fas fa-clock"></i> ${tiffin.deliveryTime}
+                                </span>
+                            </p>
+                            ${tiffin.tags.length > 0 ? `
+                            <div class="tags-container">
+                                ${tiffin.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                            </div>
+                            ` : ''}
+                            <div class="price-section">
+                                <div class="price-info">
+                                    <div class="price">₹${tiffin.price}<small>/day</small></div>
+                                    <div class="delivery-info">
+                                        <i class="fas fa-bolt"></i> Free delivery • Min. ${tiffin.minOrder} day${tiffin.minOrder > 1 ? 's' : ''}
+                                    </div>
+                                </div>
+                                <button class="order-btn" onclick="addToCart(${tiffin.id}, event)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Render list view
+                listContainer.innerHTML = currentTiffins.map((tiffin, index) => `
+                    <div class="tiffin-list-item animate-fade-in" data-id="${tiffin.id}" style="animation-delay: ${index * 0.1}s;" onclick="viewTiffinDetails(${tiffin.id})">
+                        ${tiffin.isFeatured ? '<div class="tiffin-badge">Featured</div>' : ''}
+                        <div class="tiffin-list-image">
+                            <img src="${getTiffinImage(tiffin.id, tiffin.type)}" alt="${tiffin.name}" loading="lazy" onerror="this.onerror=null; this.src=''; this.parentElement.innerHTML='<div class=\'image-fallback\'><i class=\'fas fa-utensils\'></i></div>';">
+                            <div class="image-fallback" style="display: none;">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                        </div>
+                        <div class="tiffin-list-content">
+                            <div class="tiffin-list-main">
+                                <div class="tiffin-header">
+                                    <h3>${tiffin.name}</h3>
+                                    <span class="food-type ${tiffin.type.toLowerCase().replace('-', '')}">${tiffin.type}</span>
+                                </div>
+                                <div class="rating">
+                                    <div>
+                                        ${getStarRating(tiffin.rating)}
+                                        <span>${tiffin.rating} (${tiffin.reviews} reviews)</span>
+                                    </div>
+                                </div>
+                                <p class="description">${tiffin.description}</p>
+                                <p class="location">
+                                    <i class="fas fa-map-marker-alt"></i> ${tiffin.location}
+                                    <span style="margin-left: 15px;">
+                                        <i class="fas fa-clock"></i> ${tiffin.deliveryTime}
+                                    </span>
+                                </p>
+                                ${tiffin.tags.length > 0 ? `
+                                <div class="tags-container">
+                                    ${tiffin.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                                </div>
+                                ` : ''}
+                            </div>
+                            <div style="text-align: right;">
+                                <div class="price" style="margin-bottom: 10px;">₹${tiffin.price}<small>/day</small></div>
+                                <div class="delivery-info" style="margin-bottom: 15px;">
+                                    <i class="fas fa-bolt"></i> Free delivery • Min. ${tiffin.minOrder} day${tiffin.minOrder > 1 ? 's' : ''}
+                                </div>
+                                <button class="order-btn" onclick="addToCart(${tiffin.id}, event)">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                loadPagination();
+                updateResultsCount();
+                
+                // Initialize lazy loading for images
+                initializeLazyLoading();
+            }, 300); // Simulate loading delay
+        }
+
+        function initializeLazyLoading() {
+            const images = document.querySelectorAll('img[loading="lazy"]');
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            images.forEach(img => {
+                img.dataset.src = img.src;
+                img.src = '';
+                imageObserver.observe(img);
+            });
+        }
+
+        function getStarRating(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= Math.floor(rating)) {
+                    stars += '<i class="fas fa-star"></i>';
+                } else if (i === Math.ceil(rating) && !Number.isInteger(rating)) {
+                    stars += '<i class="fas fa-star-half-alt"></i>';
+                } else {
+                    stars += '<i class="far fa-star"></i>';
+                }
+            }
+            return stars;
+        }
+
+        // ===== VIEW TOGGLE =====
+        function changeView(view) {
+            currentView = view;
+            const gridContainer = document.getElementById('tiffinGrid');
+            const listContainer = document.getElementById('tiffinList');
+            const viewBtns = document.querySelectorAll('.view-btn');
+            
+            viewBtns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (view === 'grid') {
+                gridContainer.style.display = 'grid';
+                listContainer.style.display = 'none';
+            } else {
+                gridContainer.style.display = 'none';
+                listContainer.style.display = 'flex';
+            }
+        }
+
+        // ===== FILTER FUNCTIONS =====
+        function applyFilters() {
+            const foodType = document.getElementById('foodTypeFilter').value;
+            const priceRange = document.getElementById('priceFilter').value;
+            const minRating = document.getElementById('ratingFilter').value;
+            const location = document.getElementById('locationFilter').value.toLowerCase();
+            
+            filteredTiffins = allTiffins.filter(tiffin => {
+                // Food type filter
+                if (foodType && tiffin.type !== foodType) return false;
+                
+                // Price range filter
+                if (priceRange) {
+                    if (priceRange === '301+') {
+                        if (tiffin.price < 301) return false;
+                    } else {
+                        const [min, max] = priceRange.split('-').map(Number);
+                        if (tiffin.price < min || tiffin.price > max) return false;
+                    }
+                }
+                
+                // Rating filter
+                if (minRating && tiffin.rating < parseFloat(minRating)) return false;
+                
+                // Location filter
+                if (location && !tiffin.location.toLowerCase().includes(location)) return false;
+                
+                return true;
+            });
+            
+            // Apply current sort
+            sortTiffins(currentSort, false);
+            
+            currentPage = 1;
+            loadTiffins();
+            showNotification(`${filteredTiffins.length} tiffin services found`, 'info');
+        }
+
+        function applyQuickFilter(type) {
+            const quickFilterTags = document.querySelectorAll('.quick-filter-tag');
+            quickFilterTags.forEach(tag => tag.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            currentQuickFilter = type;
+            
+            switch(type) {
+                case 'all':
+                    filteredTiffins = [...allTiffins];
+                    break;
+                case 'veg':
+                    filteredTiffins = allTiffins.filter(t => t.type === 'Veg');
+                    break;
+                case 'nonveg':
+                    filteredTiffins = allTiffins.filter(t => t.type === 'Non-Veg');
+                    break;
+                case 'jain':
+                    filteredTiffins = allTiffins.filter(t => t.type === 'Jain');
+                    break;
+                case 'diet':
+                    filteredTiffins = allTiffins.filter(t => t.type === 'Diet');
+                    break;
+                case 'fast':
+                    filteredTiffins = allTiffins.filter(t => {
+                        const time = parseInt(t.deliveryTime);
+                        return time <= 35;
+                    });
+                    break;
+                case 'popular':
+                    filteredTiffins = allTiffins.filter(t => t.rating >= 4.5);
+                    break;
+                case 'budget':
+                    filteredTiffins = allTiffins.filter(t => t.price <= 150);
+                    break;
+            }
+            
+            currentPage = 1;
+            sortTiffins(currentSort, false);
+            loadTiffins();
+            showNotification(`Filtered by: ${type.replace(/_/g, ' ')}`, 'info');
+        }
+
+        function resetFilters() {
+            document.getElementById('foodTypeFilter').value = '';
+            document.getElementById('priceFilter').value = '';
+            document.getElementById('ratingFilter').value = '';
+            document.getElementById('locationFilter').value = '';
+            
+            // Reset quick filters
+            const quickFilterTags = document.querySelectorAll('.quick-filter-tag');
+            quickFilterTags.forEach(tag => tag.classList.remove('active'));
+            quickFilterTags[0].classList.add('active'); // Activate "All Meals"
+            
+            filteredTiffins = [...allTiffins];
+            currentQuickFilter = 'all';
+            currentPage = 1;
+            sortTiffins('popular', false);
+            loadTiffins();
+            showNotification('Filters reset successfully', 'info');
+        }
+
+        function sortTiffins(sortType, updateUI = true) {
+            currentSort = sortType;
+            
+            if (updateUI) {
+                // Update active button
+                document.querySelectorAll('.sort-btn').forEach(btn => btn.classList.remove('active'));
+                event.target.classList.add('active');
+            }
+            
+            switch(sortType) {
+                case 'rating':
+                    filteredTiffins.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'price_low':
+                    filteredTiffins.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price_high':
+                    filteredTiffins.sort((a, b) => b.price - a.price);
+                    break;
+                case 'popular':
+                    filteredTiffins.sort((a, b) => b.reviews - a.reviews);
+                    break;
+                case 'delivery':
+                    filteredTiffins.sort((a, b) => {
+                        const aTime = parseInt(a.deliveryTime);
+                        const bTime = parseInt(b.deliveryTime);
+                        return aTime - bTime;
+                    });
+                    break;
+            }
+            
+            if (updateUI) {
+                currentPage = 1;
+                loadTiffins();
+                showNotification(`Sorted by: ${getSortLabel(sortType)}`, 'info');
+            }
+        }
+
+        function getSortLabel(sortType) {
+            const labels = {
+                'popular': 'Most Popular',
+                'rating': 'Highest Rating',
+                'price_low': 'Price: Low to High',
+                'price_high': 'Price: High to Low',
+                'delivery': 'Fastest Delivery'
+            };
+            return labels[sortType];
+        }
+
+        function updateResultsCount() {
+            const start = (currentPage - 1) * itemsPerPage + 1;
+            const end = Math.min(currentPage * itemsPerPage, filteredTiffins.length);
+            const total = filteredTiffins.length;
+            
+            document.getElementById('showingCount').textContent = `${start}-${end}`;
+            document.getElementById('totalCount').textContent = total;
+        }
+
+        // ===== PAGINATION =====
+        function loadPagination() {
+            const totalPages = Math.ceil(filteredTiffins.length / itemsPerPage);
+            const pagination = document.getElementById('pagination');
+            
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+            
+            let paginationHTML = '';
+            
+            // Previous button
+            paginationHTML += `
+                <button class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="changePage(${currentPage - 1})">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            `;
+            
+            // Page numbers
+            const maxVisible = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxVisible / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisible - 1);
+            
+            if (endPage - startPage + 1 < maxVisible) {
+                startPage = Math.max(1, endPage - maxVisible + 1);
+            }
+            
+            // First page
+            if (startPage > 1) {
+                paginationHTML += `
+                    <button class="page-btn ${1 === currentPage ? 'active' : ''}" onclick="changePage(1)">
+                        1
+                    </button>
+                `;
+                if (startPage > 2) {
+                    paginationHTML += `<span class="page-btn" style="cursor: default;">...</span>`;
+                }
+            }
+            
+            // Middle pages
+            for (let i = startPage; i <= endPage; i++) {
+                paginationHTML += `
+                    <button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">
+                        ${i}
+                    </button>
+                `;
+            }
+            
+            // Last page
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) {
+                    paginationHTML += `<span class="page-btn" style="cursor: default;">...</span>`;
+                }
+                paginationHTML += `
+                    <button class="page-btn ${totalPages === currentPage ? 'active' : ''}" onclick="changePage(${totalPages})">
+                        ${totalPages}
+                    </button>
+                `;
+            }
+            
+            // Next button
+            paginationHTML += `
+                <button class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="changePage(${currentPage + 1})">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            `;
+            
+            pagination.innerHTML = paginationHTML;
+        }
+
+        function changePage(page) {
+            if (page < 1 || page > Math.ceil(filteredTiffins.length / itemsPerPage)) return;
+            currentPage = page;
+            loadTiffins();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ===== CART FUNCTIONALITY =====
+        function addToCart(tiffinId, event) {
+            if (event) {
+                event.stopPropagation(); // Prevent card click when clicking add to cart
+            }
+            
+            const tiffin = allTiffins.find(t => t.id === tiffinId);
+            if (!tiffin) return;
+            
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // Check if already in cart
+            const existingIndex = cart.findIndex(item => item.id === tiffinId);
+            
+            if (existingIndex > -1) {
+                cart[existingIndex].quantity += 1;
+                showNotification(`${tiffin.name} quantity updated in cart!`, 'success');
+            } else {
+                cart.push({
+                    id: tiffin.id,
+                    name: tiffin.name,
+                    price: tiffin.price,
+                    type: tiffin.type,
+                    quantity: 1,
+                    addedAt: new Date().toISOString()
+                });
+                showNotification(`${tiffin.name} added to cart!`, 'success');
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        function viewTiffinDetails(tiffinId) {
+            // Navigate to tiffin details page (to be implemented)
+            // window.location.href = `tiffin-details.html?id=${tiffinId}`;
+            showNotification('Tiffin details page coming soon!', 'info');
+        }
+
+        // ===== USER MANAGEMENT =====
+        function checkLoginStatus() {
+            const user = localStorage.getItem('user');
+            const userMenu = document.getElementById('userMenu');
+            
+            if (user && userMenu) {
+                const userData = JSON.parse(user);
+                userMenu.innerHTML = `
+                    <a href="profile.html" class="nav-link">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div style="width: 32px; height: 32px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
+                                ${userData.name.charAt(0).toUpperCase()}
+                            </div>
+                            <span>${userData.name.split(' ')[0]}</span>
+                        </div>
+                    </a>
+                `;
+            }
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartCount = document.getElementById('cartCount');
+            if (cartCount) {
+                const totalItems = cart.reduce((total, item) => total + (item.quantity || 1), 0);
+                cartCount.textContent = totalItems;
+            }
+        }
+
+        // ===== URL FILTERS =====
+        function checkUrlFilters() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const foodType = urlParams.get('type');
+            const location = urlParams.get('location');
+            const search = urlParams.get('search');
+            
+            if (foodType) {
+                document.getElementById('foodTypeFilter').value = foodType;
+            }
+            
+            if (location) {
+                document.getElementById('locationFilter').value = location;
+            }
+            
+            if (search) {
+                document.getElementById('searchBox').value = search;
+                document.getElementById('locationFilter').value = search;
+            }
+            
+            if (foodType || location || search) {
+                applyFilters();
+            }
+        }
+
+        // ===== NOTIFICATION SYSTEM =====
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                padding: 15px 25px;
+                border-radius: 10px;
+                color: white;
+                font-weight: 500;
+                z-index: 10000;
+                animation: slideIn 0.3s ease-out;
+                box-shadow: var(--shadow-lg);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            `;
+            
+            switch(type) {
+                case 'success':
+                    notification.style.background = 'var(--success)';
+                    notification.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+                    break;
+                case 'error':
+                    notification.style.background = '#dc3545';
+                    notification.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+                    break;
+                case 'info':
+                    notification.style.background = 'var(--secondary)';
+                    notification.innerHTML = `<i class="fas fa-info-circle"></i> ${message}`;
+                    break;
+            }
+            
+            document.body.appendChild(notification);
+            
+            // Add CSS for animation if not already present
+            if (!document.querySelector('#notification-animations')) {
+                const style = document.createElement('style');
+                style.id = 'notification-animations';
+                style.textContent = `
+                    @keyframes slideIn {
+                        from {
+                            transform: translateX(100%);
+                            opacity: 0;
+                        }
+                        to {
+                            transform: translateX(0);
+                            opacity: 1;
+                        }
+                    }
+                    
+                    @keyframes slideOut {
+                        from {
+                            transform: translateX(0);
+                            opacity: 1;
+                        }
+                        to {
+                            transform: translateX(100%);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

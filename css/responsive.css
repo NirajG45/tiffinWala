@@ -1,0 +1,269 @@
+/* responsive.css - Responsive styles */
+
+/* Mobile (max-width: 768px) */
+@media (max-width: 768px) {
+    /* Navigation */
+    .nav-container {
+        padding: 0 15px;
+    }
+    
+    .logo {
+        font-size: 24px;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: white;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+        padding: 20px 0;
+        gap: 0;
+        z-index: 1000;
+    }
+    
+    .nav-menu.active {
+        left: 0;
+    }
+    
+    .nav-menu li {
+        margin: 15px 0;
+    }
+    
+    .search-bar {
+        display: none;
+    }
+    
+    /* Hero Section */
+    .hero {
+        height: 400px;
+        padding: 20px;
+    }
+    
+    .hero-content h1 {
+        font-size: 32px;
+    }
+    
+    .hero-content p {
+        font-size: 16px;
+    }
+    
+    .cta-button {
+        padding: 12px 30px;
+        font-size: 16px;
+    }
+    
+    /* Categories */
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .category-card {
+        padding: 20px;
+    }
+    
+    /* Tiffin Grid */
+    .tiffin-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    /* How it Works */
+    .steps {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    /* Cart Page */
+    .cart-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .cart-item {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .item-image {
+        margin: 0 auto;
+    }
+    
+    .item-actions {
+        align-items: center;
+        flex-direction: row;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 15px;
+    }
+    
+    /* Forms */
+    .auth-container {
+        padding: 30px 20px;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    /* Footer */
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+/* Tablet (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    /* Navigation */
+    .nav-container {
+        padding: 0 20px;
+    }
+    
+    .search-bar {
+        flex: 0 1 300px;
+    }
+    
+    /* Categories */
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Tiffin Grid */
+    .tiffin-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Cart Page */
+    .cart-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    /* Footer */
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Small Mobile (max-width: 480px) */
+@media (max-width: 480px) {
+    .hero {
+        height: 350px;
+    }
+    
+    .hero-content h1 {
+        font-size: 24px;
+    }
+    
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .download-buttons {
+        flex-direction: column;
+    }
+    
+    .offer-card {
+        padding: 20px;
+    }
+    
+    .offer-card h3 {
+        font-size: 20px;
+    }
+}
+
+/* Large Desktop (min-width: 1200px) */
+@media (min-width: 1200px) {
+    .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .categories,
+    .featured-tiffins,
+    .how-it-works,
+    .testimonials {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    .footer,
+    .search-bar,
+    .hamburger,
+    .cta-button,
+    .order-btn,
+    .checkout-btn {
+        display: none !important;
+    }
+    
+    body {
+        font-size: 12pt;
+        line-height: 1.5;
+    }
+    
+    .tiffin-card,
+    .cart-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .category-card,
+    .tiffin-card,
+    .testimonial-card {
+        border: 2px solid #000;
+    }
+    
+    .nav-menu a:hover {
+        text-decoration: underline;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Landscape Mode for Mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+    .hero {
+        height: 300px;
+    }
+    
+    .category-card {
+        padding: 15px;
+    }
+    
+    .tiffin-image {
+        height: 150px;
+    }
+}
